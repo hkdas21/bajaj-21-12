@@ -22,6 +22,13 @@ test.describe('Game Listing and Navigation', () => {
       await expect(gameCards.first().getByTestId('game-title')).toBeVisible();
       await expect(gameCards.first().getByTestId('game-title')).not.toBeEmpty();
     });
+
+    await test.step('Verify game cards display ratings out of five', async () => {
+      const ratings = page.getByTestId('game-card-rating');
+      await expect(ratings.first()).toBeVisible();
+      await expect(ratings.first()).toContainText(/(?:No rating yet|\d(?:\.\d)? \/ 5)/);
+      expect(await ratings.count()).toBe(await page.getByTestId('game-card').count());
+    });
   });
 
   test('should navigate to correct game details page when clicking on a game', async ({ page }) => {
